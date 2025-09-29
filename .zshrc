@@ -47,7 +47,7 @@ git config --global color.ui auto
 git config --global advice.pushNonFastForward false
 git config --global advice.statusHints false
 
-source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
+source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # if we have autojump installed, let's use it
   [ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
