@@ -1,5 +1,8 @@
+#!/bin/bash
+command -v brew >/dev/null 2>&1 || { echo "Install Homebrew from https://brew.sh before running this script"; exit 1; }
 
-echo ""echo "Set up a global .gitignore in to the root dir"
+
+echo "Set up a global .gitignore in the root dir"
 git config --global core.excludesfile '~/.gitignore'
 
 echo ""
@@ -11,8 +14,6 @@ echo "Increase window resize speed for Cocoa applications"
 defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
 
 echo ""
-echo "Always open everything in Finder's list view. This is important."
-defaults write com.apple.Finder FXPreferredViewStyle Nlsv
 
 echo ""
 echo "Show the ~/Library folder."
@@ -83,8 +84,6 @@ echo "Don’t automatically rearrange Spaces based on most recent use"
 defaults write com.apple.dock mru-spaces -bool false
 
 echo ""
-echo "Installing Homebrew..."
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 echo ""
 echo "Installing node..."
@@ -95,8 +94,6 @@ echo "Installing n node version manager"
 npm i -g n
 
 echo ""
-echo "Installing install-resolver"
-npm i -g install-resolver
 
 echo ""
 echo "Installing autojump"
@@ -121,21 +118,16 @@ $(brew --prefix)/opt/fzf/install
 
 echo ""
 echo "Create new npm global directory and set it as prefix"
-mkdir ~/.npm-global
+mkdir -p "$HOME/.npm-global"
 npm config set prefix '~/.npm-global'
 
 echo ""
 echo "Install .zshrc auto suggestions"
 brew install zsh-autosuggestions
+echo "Install Pure prompt"
+brew install pure
 
 echo ""
-echo "Install smcfancontrol"
-brew cask install smcfancontrol
 
-for app in "Address Book" "Calendar" "Contacts" "Dashboard" "Dock" "Finder" \
-	"Mail" "Safari" "SystemUIServer" "Terminal" "Transmission" \
-	"Twitter" "iTunes"; do
-	killall "$app" > /dev/null 2>&1
-done
 
 echo "Done. Note that some of these changes require a logout/restart to take effect."

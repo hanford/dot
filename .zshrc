@@ -1,12 +1,16 @@
-#!/usr/bin/env bash
+# zsh configuration
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
 
-fpath+=$HOME/.zsh/pure
+[[ -n "$HOMEBREW_PREFIX" ]] && fpath+=("$HOMEBREW_PREFIX/share/zsh/site-functions")
 
 autoload -Uz promptinit;
 promptinit;
-prompt pure;
+[[ -f "$HOMEBREW_PREFIX/share/zsh/site-functions/prompt_pure_setup" ]] && prompt pure
 
 publish () {
   git fetch
@@ -28,10 +32,10 @@ alias gpu="git push origin -u"
 # alias fpush="git push --force origin $(git rev-parse --abbrev-ref HEAD);"
 alias gs="git status"
 alias gco="git checkout"
-alias c="code"
+command -v code >/dev/null && alias c="code"
 alias gcob="git checkout -b"
-alias cat="bat"
-alias ping="prettyping --nolegend"
+command -v bat >/dev/null && alias cat="bat"
+command -v prettyping >/dev/null && alias ping="prettyping --nolegend"
 alias kn="killall node -9"
 alias ..="cd ../"
 alias ....="cd ../../"
@@ -39,15 +43,8 @@ alias ....="cd ../../"
 # export PATH=/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH
 # export PATH=~/.npm-global/bin:$PATH
 
-git config --global user.name "Jack Hanford"
-git config --global user.email "jackhanford@gmail.com"
-git config --global help.autocorrect 1
 
-git config --global color.ui auto
-git config --global advice.pushNonFastForward false
-git config --global advice.statusHints false
-
-source $HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # if we have autojump installed, let's use it
   [ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
@@ -58,8 +55,8 @@ autoload -Uz compinit
 compinit
 
 # Bun completions
-[ -s "/Users/jackhanford/.bun/_bun" ] && source "/Users/jackhanford/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # Bun
-export BUN_INSTALL="/Users/jackhanford/.bun"
+export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
